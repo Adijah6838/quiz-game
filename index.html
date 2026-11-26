@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Game | User vs Computer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #e2e8f0;
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --correct: #4ade80;
+      --wrong: #f87171;
+      --disabled: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 16px;
+      width: min(600px, 95vw);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #334155;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .scoreboard { display: flex; gap: 1.5rem; font-weight: bold; }
+    .scoreboard span { color: var(--primary); }
+
+    .category { color: var(--primary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+    .question-text { font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem; }
+
+    .choices { display: flex; flex-direction: column; gap: 0.8rem; }
+    
+    .choice-btn {
+      padding: 1rem;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-size: 1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .choice-btn.correct { border-color: var(--correct); background: rgba(74, 222, 128, 0.2); }
+    .choice-btn.wrong { border-color: var(--wrong); background: rgba(248, 113, 113, 0.2); }
+    .choice-btn:disabled { cursor: not-allowed; opacity: 0.7; }
+
+    .feedback { margin-top: 1.5rem; min-height: 60px; font-weight: 500; }
+    .feedback p { margin: 0.3rem 0; }
+    .feedback .user { color: var(--primary); }
+    .feedback .comp { color: #cbd5e1; }
+
+    .next-btn {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--bg);
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      display: none; /* Hidden by default */
+    }
+    .next-btn:hover { background: var(--primary-hover); }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="header">
+      <h1>🧠 Quiz Battle</h1>
+      <div class="scoreboard">
+        <div>You: <span id="user-score">0</span></div>
+        <div>CPU: <span id="cpu-score">0</span></div>
+      </div>
+    </div>
+
+    <p id="category" class="category"></p>
+    <p id="question" class="question-text"></p>
+    
+    <div id="choices" class="choices"></div>
+
+    <div id="feedback" class="feedback"></div>
+    
+    <button id="next-btn" class="next-btn">Next Question</button>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
